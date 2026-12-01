@@ -302,5 +302,20 @@ else
     log "ECR credential helper already installed"
 fi
 
+# Language servers for Claude Code's pyright-lsp / typescript-lsp plugins.
+# Installed under ~/.local because the global npm dir is root-owned.
+if ! command -v pyright-langserver >/dev/null 2>&1 \
+    || ! command -v typescript-language-server >/dev/null 2>&1; then
+    if command -v npm >/dev/null 2>&1; then
+        log "Installing pyright + typescript-language-server..."
+        npm install -g --prefix "$HOME/.local" pyright typescript-language-server typescript \
+            || warn "language server install failed; Claude LSP plugins will show errors"
+    else
+        warn "npm not found; skipping language servers for Claude LSP plugins"
+    fi
+else
+    log "Language servers already installed"
+fi
+
 log "Dotfiles installation complete."
 log "bash config is shipped but the login shell is left as-is; run 'exec bash -l' to try it."
