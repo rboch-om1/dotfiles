@@ -304,11 +304,12 @@ fi
 
 # Language servers for Claude Code's pyright-lsp / typescript-lsp plugins.
 # Installed under ~/.local because the global npm dir is root-owned.
+# typescript is pinned to 5.x: typescript-language-server needs tsserver.js, which 7.x dropped.
 if ! command -v pyright-langserver >/dev/null 2>&1 \
     || ! command -v typescript-language-server >/dev/null 2>&1; then
     if command -v npm >/dev/null 2>&1; then
         log "Installing pyright + typescript-language-server..."
-        npm install -g --prefix "$HOME/.local" pyright typescript-language-server typescript \
+        npm install -g --prefix "$HOME/.local" pyright typescript-language-server typescript@5 \
             || warn "language server install failed; Claude LSP plugins will show errors"
     else
         warn "npm not found; skipping language servers for Claude LSP plugins"
